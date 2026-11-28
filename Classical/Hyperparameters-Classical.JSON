@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "project": "Alvyn Engine®",
+    "distribution": "GMR",
+    "distribution_number": 21,
+    "category": "Generic Machine Learning",
+    "variant_number": 1,
+    "variant_name": "Classical",
+    "full_model_name": "Classical Gaussian Mixture Regression",
+    "abbreviation": "GMR",
+    "configuration_version": "1.0.0",
+    "description": "Hyperparameter configuration for the Classical GMR variant of Alvyn Engine.",
+    "mathematical_framework": "Finite Gaussian mixture estimation using Expectation-Maximization and conditional Gaussian inference.",
+    "regression_type": "Single-target nonlinear probabilistic regression",
+    "implementation": "scikit-learn GaussianMixture with NumPy and SciPy conditional inference",
+    "range_policy": "Numerical limits are recommended Alvyn configuration bounds, not universal theoretical limits.",
+    "references": [
+      "Dempster, Laird and Rubin (1977)",
+      "Sung (2004)",
+      "Calinon, Guenter and Billard (2007)",
+      "Fabisch (2021)"
+    ]
+  },
+  "hyperparameters": {
+    "n_components": {
+      "group": "Mixture architecture",
+      "type": "quantitative",
+      "data_type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Number of Gaussian mixture components. Must not exceed the number of training observations."
+    },
+    "covariance_type": {
+      "group": "Mixture architecture",
+      "type": "qualitative",
+      "data_type": "string",
+      "default": "full",
+      "minimum": null,
+      "maximum": null,
+      "description": "Covariance structure of the Gaussian mixture components.",
+      "options": [
+        "full",
+        "tied",
+        "diag",
+        "spherical"
+      ]
+    },
+    "tol": {
+      "group": "EM optimization",
+      "type": "quantitative",
+      "data_type": "float",
+      "default": 0.001,
+      "minimum": 1e-08,
+      "maximum": 0.1,
+      "description": "Convergence tolerance for the average EM lower bound."
+    },
+    "max_iter": {
+      "group": "EM optimization",
+      "type": "quantitative",
+      "data_type": "integer",
+      "default": 300,
+      "minimum": 1,
+      "maximum": 10000,
+      "description": "Maximum number of EM iterations per initialization."
+    },
+    "n_init": {
+      "group": "EM optimization",
+      "type": "quantitative",
+      "data_type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Number of independent EM initialization runs."
+    },
+    "init_params": {
+      "group": "EM optimization",
+      "type": "qualitative",
+      "data_type": "string",
+      "default": "kmeans",
+      "minimum": null,
+      "maximum": null,
+      "description": "Initialization method for mixture estimation.",
+      "options": [
+        "kmeans",
+        "k-means++",
+        "random",
+        "random_from_data"
+      ]
+    },
+    "reg_covar": {
+      "group": "EM optimization",
+      "type": "quantitative",
+      "data_type": "float",
+      "default": 1e-06,
+      "minimum": 1e-12,
+      "maximum": 1.0,
+      "description": "Nonnegative diagonal covariance regularization for numerical stability."
+    },
+    "random_state": {
+      "group": "EM optimization",
+      "type": "quantitative",
+      "data_type": "integer",
+      "default": 42,
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "Random initialization seed. Null permits nondeterministic initialization.",
+      "options": [
+        null
+      ],
+      "nullable": true
+    },
+    "x_scaler": {
+      "group": "Data preprocessing",
+      "type": "qualitative",
+      "data_type": "string",
+      "default": "standard",
+      "minimum": null,
+      "maximum": null,
+      "description": "Affine feature scaling fitted exclusively on training observations.",
+      "options": [
+        "none",
+        "standard",
+        "robust"
+      ]
+    },
+    "y_scaler": {
+      "group": "Data preprocessing",
+      "type": "qualitative",
+      "data_type": "string",
+      "default": "standard",
+      "minimum": null,
+      "maximum": null,
+      "description": "Affine target scaling with predictions restored to original target units.",
+      "options": [
+        "none",
+        "standard",
+        "robust"
+      ]
+    },
+    "variance_floor": {
+      "group": "Probabilistic inference",
+      "type": "quantitative",
+      "data_type": "float",
+      "default": 1e-12,
+      "minimum": 1e-15,
+      "maximum": 0.01,
+      "description": "Minimum conditional component variance in transformed target units."
+    },
+    "interval_level": {
+      "group": "Probabilistic inference",
+      "type": "quantitative",
+      "data_type": "float",
+      "default": 0.95,
+      "minimum": 0.5,
+      "maximum": 0.999,
+      "description": "Default central predictive interval probability coverage."
+    },
+    "require_convergence": {
+      "group": "Training reliability",
+      "type": "qualitative",
+      "data_type": "boolean",
+      "default": true,
+      "minimum": null,
+      "maximum": null,
+      "description": "Reject nonconverged EM estimation when enabled.",
+      "options": [
+        true,
+        false
+      ]
+    }
+  }
+}
